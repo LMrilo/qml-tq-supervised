@@ -99,6 +99,39 @@ This means:
 
 ---
 
+## Common failure modes to avoid
+
+Based on observed mistakes, watch for these:
+
+### Do not hallucinate tool-specific strings
+Build-backend names, API endpoints, library-specific parameter names,
+config keys — these are easy to invent plausibly. When in doubt, state
+"I'm not 100% sure of the exact value, please verify" rather than
+guessing. Examples:
+- `setuptools.build_meta` is the correct setuptools backend, not
+  `setuptools.backends.legacy:build` or similar variations.
+- For tool-specific strings, prefer minimal valid configs from official
+  documentation.
+
+### Do not apply generic templates blindly
+When generating boilerplate (`.gitignore`, `pyproject.toml`, CI configs),
+do not copy a generic Python template without checking project-specific
+needs. For this project specifically:
+- `.gitignore` must NOT exclude `results/figures/` or `results/tables/`,
+  because the report references figures that must be in the repo.
+- Test outputs go in `results/`, scratch work in `results/scratch/`.
+
+### Always propose environment hygiene proactively
+Before any `pip install`, verify a project-local venv is active. If not,
+propose creating `.venv/` first. Do not install into system Python.
+
+### Verify before pinning
+When pinning dependency versions via `pip freeze`, sanity-check
+suspicious versions (e.g. PyYAML 5.4.1 in 2026 is system-leftover).
+A clean venv usually gives sane current versions.
+
+---
+
 ## Working style
 
 ### Before writing code
