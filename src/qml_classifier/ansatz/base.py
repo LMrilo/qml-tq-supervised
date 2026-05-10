@@ -57,23 +57,21 @@ class BaseAnsatz(ABC):
         """Return an initial parameter array drawn from the ansatz's preferred distribution.
 
         **Initialisation strategy — N(0, 0.01):**
-        Parameters are drawn from a zero-mean Gaussian with std=0.01. This
-        keeps all rotations near the identity at initialisation, so the
-        initial circuit state is close to |0⟩^n with small perturbations.
+        Parameters are drawn from a zero-mean Gaussian with std=0.01,
+        following the warm-start near identity strategy of Grant et al. 2019
+        ("An initialization strategy for addressing barren plateaus in
+        parametrized quantum circuits"). This keeps all rotations near the
+        identity at initialisation, so the circuit begins close to |0⟩^n
+        with small perturbations and gradients that are non-zero from epoch 1.
 
-        *Why not Uniform[-π, π]:*
-        Uniform initialisation produces states close to Haar-random. For an
-        n-qubit circuit, Haar-random states have gradient variance ∝ 1/4^n
-        (exponentially vanishing) — the barren-plateau regime. With our
-        shallow 4–7-qubit circuits the risk is modest, but there is no
-        upside to a wider distribution.
-
-        *Why 0.01 and not 0.1 or smaller:*
-        0.01 rad gives non-zero but small initial rotations: gradients of
-        ⟨Z⟩ are O(σ), so a 4-qubit HEA L=1 starts with gradient magnitudes
-        ~0.01–0.04, well above float64 precision. Smaller σ (e.g. 1e-4)
-        would make gradients hard to distinguish from numerical noise;
-        larger σ (e.g. 0.1–1.0) starts approaching the barren-plateau risk.
+        σ=0.01 is a conservative choice. For our shallow circuits (L=1,
+        n=4–7), barren-plateau risk is negligible even at Uniform[-π, π]
+        init — McClean et al. 2018 showed the exponential gradient decay for
+        poly(n)-depth circuits, which does not apply here. σ=0.1 is a
+        defensible alternative that sacrifices some initial gradient
+        predictability for more initial expressivity. We use 0.01 to
+        guarantee gradient health from epoch 1 without needing to rely on
+        the shallow-circuit argument in every experiment.
 
         Args:
             n_qubits: Number of qubits.

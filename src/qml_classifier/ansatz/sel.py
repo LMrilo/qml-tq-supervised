@@ -13,9 +13,9 @@ class StronglyEntanglingAnsatz(BaseAnsatz):
 
     Wraps PennyLane's ``qml.StronglyEntanglingLayers`` template. Each layer
     applies a Rot(φ, θ, ω) gate (= Rz(ω) Ry(θ) Rz(φ)) on every qubit,
-    followed by a parameterised CNOT connectivity pattern whose range shifts
-    with layer index (so deeper circuits use progressively longer-range
-    entanglement).
+    followed by a CNOT entangling pattern whose range varies with layer index
+    (so deeper circuits use progressively longer-range entanglement; the
+    CNOTs themselves carry no trainable parameters).
 
     **Why wrap the template rather than re-implement from primitives:**
     ``qml.StronglyEntanglingLayers`` is the canonical PennyLane implementation
