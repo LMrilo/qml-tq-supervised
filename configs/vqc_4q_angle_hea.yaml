@@ -22,8 +22,8 @@ model:
     n_layers: 1
     encoding: "angle"
     ansatz: "hea"
-    n_epochs: 100
-    learning_rate: 0.05
+    n_epochs: 300
+    learning_rate: 0.01
 
 evaluation:
   n_outer_seeds: 10   # 10 independent (fold-structure, model-init) seeds
