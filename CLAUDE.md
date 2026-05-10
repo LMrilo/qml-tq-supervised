@@ -124,33 +124,33 @@ Wait for confirmation before implementing.
   (`feat(...)`, `test(...)`, `fix(...)`, `docs(...)`).
 - No commits with names like `final_v2_FINAL.ipynb`.
 
-### Commit attribution (Co-Authored-By policy)
+### Commit attribution policy
 
-Use `Co-Authored-By: Claude` only when Claude meaningfully contributed
-to the design or implementation of that specific commit. **Do NOT include
-the tag by default on every commit.** Default-tagging overclaims
-contribution and distorts the git log against the candidate.
+Commits do NOT include `Co-Authored-By: Claude` tags. The use of Claude
+Code is disclosed once and clearly in two places:
 
-**Include the tag when:**
-- Claude proposed the implementation design that was adopted (e.g. the
-  three-layer leakage protection, the type-tagged seed derivation,
-  the synthetic-extreme no-clipping test)
-- Claude wrote non-trivial code that the user reviewed and approved
-- Claude proposed a test strategy or specific test that was implemented
+- `README.md` — a "Development workflow" section that names the tools
+  used and the design-first review pattern
+- The final report's LLM usage disclosure paragraph — specific and
+  detailed, listing what was proposed by Claude vs. driven by the user
 
-**Omit the tag when:**
-- The user gave a detailed spec and Claude only typed it out
-- The commit is a small fix the user identified and directed
-- The commit is formatting, comments, README, or git plumbing
-- The commit modifies `report.md` or `decision_log.md` (user's voice)
-- The user wrote the code themselves with Claude only as syntax helper
+**Rationale:**
+Per-commit `Co-Authored-By` tags, evaluated against a "substantive
+contribution" threshold, end up triggering on most code commits when
+the design is driven from a dense pre-authored decision log. The
+aggregate effect over many commits skews the git log against the
+actual division of intellectual work — which sits primarily in
+`decision_log.md` (user-authored) and in the design choices made
+before each module is implemented.
 
-When in doubt, ask before committing. Default toward omission unless
-Claude's contribution is substantive.
+A single clear disclosure better reflects the actual workflow than
+many small per-commit tags. The decision log committed in the repo
+is the primary public artifact of the user's intellectual contribution;
+it does not need to be reinforced via git metadata.
 
-The git log will be read alongside the LLM disclosure paragraph in the
-report. The two must tell a consistent story: tags appear where Claude
-substantively contributed, are absent where the user drove the work.
+**This policy applies to all commits, including any earlier ones whose
+attribution has been rewritten via interactive rebase to maintain a
+consistent record.**
 
 ---
 
