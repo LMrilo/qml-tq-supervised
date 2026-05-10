@@ -5,6 +5,7 @@ from collections.abc import Sequence
 import numpy as np
 import pennylane as qml
 
+from qml_classifier._typing import ArrayLike
 from qml_classifier.ansatz.base import BaseAnsatz
 
 
@@ -37,7 +38,7 @@ class StronglyEntanglingAnsatz(BaseAnsatz):
     See ``BaseAnsatz.init_params`` for the initialisation strategy.
     """
 
-    def apply(self, params: np.ndarray, wires: Sequence[int]) -> None:
+    def apply(self, params: ArrayLike, wires: Sequence[int]) -> None:
         """Apply SEL layers to the current circuit.
 
         Args:

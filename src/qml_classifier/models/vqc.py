@@ -11,6 +11,37 @@ from qml_classifier.models.base import BaseClassifier
 from qml_classifier.utils.seeding import seed_everything
 
 
+def _compute_epochs_to_plateau(
+    loss_history: list[float],
+    window: int = 10,
+    threshold: float = 0.01,
+) -> int:
+    """First epoch index where rolling-window relative loss reduction < threshold.
+
+    Scans ``loss_history`` with a look-back window of ``window`` epochs.
+    Returns ``len(loss_history)`` (== n_epochs) when the loss never plateaus —
+    signals that training was still improving at the end and may benefit from
+    more epochs.
+
+    Args:
+        loss_history: Per-epoch loss values.
+        window: Look-back window in epochs.
+        threshold: Minimum fractional improvement to NOT count as plateau
+            (0.01 = 1%).
+
+    Returns:
+        Epoch index (0-based) of the first plateau, or ``len(loss_history)``
+        if no plateau is detected.
+    """
+    for i in range(window, len(loss_history)):
+        start = loss_history[i - window]
+        if start > 1e-10:
+            rel_reduction = (start - loss_history[i]) / start
+            if rel_reduction < threshold:
+                return i
+    return len(loss_history)
+
+
 class VQC(BaseClassifier):
     """Variational Quantum Classifier.
 
@@ -95,6 +126,10 @@ class VQC(BaseClassifier):
         self.seed = seed
 
         self._weights: np.ndarray | None = None
+        # Training diagnostics — populated by fit(); None until then
+        self._train_loss_history: list[float] | None = None
+        self._final_gradient_norm: float | None = None
+        self._epochs_to_plateau: int | None = None
 
     def _make_qnode(self) -> qml.QNode:
         """Build a fresh QNode. Captures encoding/ansatz/n_qubits in a closure.
@@ -155,6 +190,7 @@ class VQC(BaseClassifier):
         X_t = torch.tensor(X, dtype=torch.float32)
         y_t = torch.tensor(y, dtype=torch.float32)
 
+        loss_history: list[float] = []
         for _ in range(self.n_epochs):
             optimizer.zero_grad()
             z = torch.stack([qnode(X_t[i], weights) for i in range(len(X_t))])
@@ -162,7 +198,15 @@ class VQC(BaseClassifier):
             loss = loss_fn(p, y_t)
             loss.backward()
             optimizer.step()
+            loss_history.append(float(loss.item()))
 
+        # weights.grad holds the gradient from the final backward() call
+        # (optimizer.step() does not zero gradients)
+        self._final_gradient_norm = (
+            float(weights.grad.norm().item()) if weights.grad is not None else 0.0
+        )
+        self._train_loss_history = loss_history
+        self._epochs_to_plateau = _compute_epochs_to_plateau(loss_history)
         self._weights = weights.detach().numpy().copy()
         return self
 

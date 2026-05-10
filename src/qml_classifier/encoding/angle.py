@@ -2,9 +2,9 @@
 
 from collections.abc import Sequence
 
-import numpy as np
 import pennylane as qml
 
+from qml_classifier._typing import ArrayLike
 from qml_classifier.encoding.base import BaseEncoding
 
 
@@ -38,7 +38,7 @@ class AngleEncoding(BaseEncoding):
     parameters to the VQC.
     """
 
-    def apply(self, inputs: np.ndarray, wires: Sequence[int]) -> None:
+    def apply(self, inputs: ArrayLike, wires: Sequence[int]) -> None:
         """Apply Ry(x_i) to wire i for each feature x_i.
 
         Args:

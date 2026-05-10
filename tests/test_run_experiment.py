@@ -90,7 +90,7 @@ def _svm_config(name: str = "test_svm") -> dict:
 
 
 def _nn_config(name: str = "test_nn") -> dict:
-    """Minimal fast NN config."""
+    """Minimal fast NN config (4→2→1 architecture, matching baseline_nn_4d)."""
     return {
         "experiment": {"name": name, "description": "smoke test"},
         "data": {"test_size": 0.2, "random_state": 0},
@@ -98,7 +98,7 @@ def _nn_config(name: str = "test_nn") -> dict:
         "model": {
             "type": "nn",
             "params": {
-                "hidden_dim": 1,
+                "hidden_dim": 2,
                 "n_epochs": 5,
                 "learning_rate": 0.01,
             },
@@ -196,10 +196,36 @@ def test_vqc_n_params_correct(vqc_run):
     assert output["cv_results"]["n_params"] == 8
 
 
+def test_vqc_fold_diagnostics_present(vqc_run):
+    """VQC output contains fold_diagnostics with the three required keys per fold."""
+    _, _, _, output = vqc_run
+    diags = output["cv_results"]["fold_diagnostics"]
+    assert diags is not None, "fold_diagnostics missing for VQC config"
+    assert len(diags) == len(output["cv_results"]["fold_metrics"]), (
+        "fold_diagnostics length must match fold_metrics length"
+    )
+    for i, d in enumerate(diags):
+        assert "train_loss_history" in d, f"fold {i}: missing train_loss_history"
+        assert "final_gradient_norm" in d, f"fold {i}: missing final_gradient_norm"
+        assert "epochs_to_plateau" in d, f"fold {i}: missing epochs_to_plateau"
+        assert isinstance(d["train_loss_history"], list), "train_loss_history must be a list"
+        assert len(d["train_loss_history"]) == 2, (
+            f"fold {i}: loss_history length {len(d['train_loss_history'])} != n_epochs=2"
+        )
+        assert isinstance(d["final_gradient_norm"], float)
+        assert isinstance(d["epochs_to_plateau"], int)
+
+
 def test_svm_n_params_is_none(svm_run):
     """SVM n_params is null (no fixed trainable parameter count)."""
     _, _, _, output = svm_run
     assert output["cv_results"]["n_params"] is None
+
+
+def test_svm_fold_diagnostics_is_null(svm_run):
+    """Classical models (SVM) have fold_diagnostics=null in output."""
+    _, _, _, output = svm_run
+    assert output["cv_results"]["fold_diagnostics"] is None
 
 
 def test_experiment_meta_keys(vqc_run):
@@ -356,5 +382,7 @@ def test_run_experiment_nn_smoke(tmp_path):
     )
     with open(out_path) as f:
         output = json.load(f)
-    # n_features=4, hidden_dim=1 → 4*1 + 2*1 + 1 = 7 params
-    assert output["cv_results"]["n_params"] == 7
+    # n_features=4, hidden_dim=2 → 4*2 + 2*2 + 1 = 13 params
+    assert output["cv_results"]["n_params"] == 13
+    # NN has no fold_diagnostics
+    assert output["cv_results"]["fold_diagnostics"] is None

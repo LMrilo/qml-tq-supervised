@@ -5,6 +5,8 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from qml_classifier._typing import ArrayLike
+
 
 class BaseAnsatz(ABC):
     """Contract for variational ansätze in the VQC.
@@ -25,7 +27,7 @@ class BaseAnsatz(ABC):
     """
 
     @abstractmethod
-    def apply(self, params: np.ndarray, wires: Sequence[int]) -> None:
+    def apply(self, params: ArrayLike, wires: Sequence[int]) -> None:
         """Apply the ansatz to the current quantum circuit.
 
         Must be called inside a PennyLane QNode context. Mutates the circuit

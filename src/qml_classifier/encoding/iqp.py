@@ -6,6 +6,7 @@ from itertools import combinations
 import numpy as np
 import pennylane as qml
 
+from qml_classifier._typing import ArrayLike
 from qml_classifier.encoding.base import BaseEncoding
 
 
@@ -60,7 +61,7 @@ class IQPEncoding(BaseEncoding):
     This encoding introduces no trainable parameters: n_params() == 0.
     """
 
-    def apply(self, inputs: np.ndarray, wires: Sequence[int]) -> None:
+    def apply(self, inputs: ArrayLike, wires: Sequence[int]) -> None:
         """Apply the IQP feature map to the current circuit.
 
         Args:

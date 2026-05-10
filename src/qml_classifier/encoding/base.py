@@ -3,7 +3,7 @@
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 
-import numpy as np
+from qml_classifier._typing import ArrayLike
 
 
 class BaseEncoding(ABC):
@@ -24,7 +24,7 @@ class BaseEncoding(ABC):
     """
 
     @abstractmethod
-    def apply(self, inputs: np.ndarray, wires: Sequence[int]) -> None:
+    def apply(self, inputs: ArrayLike, wires: Sequence[int]) -> None:
         """Apply encoding gates to the current quantum circuit.
 
         Must be called inside a PennyLane QNode context. Mutates the circuit

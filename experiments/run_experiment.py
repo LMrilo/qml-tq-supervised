@@ -23,7 +23,8 @@ from typing import Any, Callable
 
 import numpy as np
 import yaml
-from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from joblib import Parallel, delayed
+from sklearn.model_selection import GridSearchCV, RepeatedStratifiedKFold, StratifiedKFold
 from sklearn.svm import SVC
 
 from qml_classifier.ansatz.hea import HardwareEfficientAnsatz
@@ -241,6 +242,46 @@ def _get_n_params(model_cfg: dict, n_features: int) -> int | None:
         return None  # SVM: no fixed parameter count analogous to trainable params
 
 
+def _run_fold_with_diags(
+    train_idx: np.ndarray,
+    val_idx: np.ndarray,
+    X: np.ndarray,
+    y: np.ndarray,
+    model_factory: Callable[[], BaseClassifier],
+    preprocessor_factory: Callable,
+) -> tuple[dict[str, float], dict]:
+    """Run one CV fold and capture VQC training diagnostics.
+
+    Mirrors ``CrossValidator._run_fold`` but also extracts ``_train_loss_history``,
+    ``_final_gradient_norm``, and ``_epochs_to_plateau`` from the model after fitting.
+    These attributes are only populated on ``VQC`` instances; for other model types
+    the diagnostics dict will be empty.
+
+    Returns:
+        ``(metrics, diagnostics)`` where ``metrics`` is the standard
+        ``compute_metrics`` output and ``diagnostics`` holds the per-fold
+        training diagnostics (empty dict for non-VQC models).
+    """
+    preprocessor = preprocessor_factory()
+    X_train = preprocessor.fit_transform(X[train_idx])
+    X_val = preprocessor.transform(X[val_idx])
+
+    model = model_factory()
+    model.fit(X_train, y[train_idx])
+
+    y_pred = model.predict(X_val)
+    y_proba = model.predict_proba(X_val)[:, 1]
+    metrics = compute_metrics(y[val_idx], y_pred, y_proba)
+
+    diags: dict = {}
+    for attr in ("_train_loss_history", "_final_gradient_norm", "_epochs_to_plateau"):
+        val = getattr(model, attr, None)
+        if val is not None:
+            diags[attr.lstrip("_")] = val
+
+    return metrics, diags
+
+
 def _validate_config(cfg: dict) -> None:
     """Raise ``ValueError`` for detectable config inconsistencies.
 
@@ -388,28 +429,56 @@ def run_experiment(
 
     preprocessor_factory = _build_preprocessor_factory(n_components, pca_seed)
     all_fold_metrics: list[dict[str, float]] = []
+    all_fold_diagnostics: list[dict] = []  # populated only for VQC
+    is_vqc = model_cfg["type"] == "vqc"
 
     for outer_idx in range(n_outer_seeds):
         # model_seed varies per outer_idx → captures training stochasticity.
         # cv_seed also varies → captures fold-structure variance independently.
         model_seed = derive_seed(eval_random_state, outer_idx)
         cv_seed = derive_seed(eval_random_state, outer_idx, "cv")
-
         model_factory = _build_model_factory(model_cfg, model_seed, n_features=n_components)
-        cv = CrossValidator(
-            n_splits=n_splits,
-            n_repeats=n_repeats,
-            n_outer_seeds=1,
-            random_state=cv_seed,
-        )
-        result = cv.run(
-            model_factory=model_factory,
-            X=X_train,
-            y=y_train,
-            preprocessor_factory=preprocessor_factory,
-            n_jobs=n_jobs,
-        )
-        all_fold_metrics.extend(result.fold_metrics)
+
+        if is_vqc:
+            # Custom runner: mirrors CrossValidator but also returns per-fold diagnostics.
+            # fold_seed matches CrossValidator(n_outer_seeds=1, random_state=cv_seed)
+            # which does derive_seed(cv_seed, outer_idx=0).
+            fold_seed = derive_seed(cv_seed, 0)
+            rskf = RepeatedStratifiedKFold(
+                n_splits=n_splits, n_repeats=n_repeats, random_state=fold_seed
+            )
+            folds = list(rskf.split(X_train, y_train))
+
+            _prev_omp = os.environ.get("OMP_NUM_THREADS")
+            os.environ["OMP_NUM_THREADS"] = "1"
+            try:
+                fold_results: list[tuple[dict, dict]] = Parallel(n_jobs=n_jobs)(
+                    delayed(_run_fold_with_diags)(
+                        train_idx, val_idx, X_train, y_train,
+                        model_factory, preprocessor_factory,
+                    )
+                    for train_idx, val_idx in folds
+                )
+            finally:
+                if _prev_omp is None:
+                    os.environ.pop("OMP_NUM_THREADS", None)
+                else:
+                    os.environ["OMP_NUM_THREADS"] = _prev_omp
+
+            all_fold_metrics.extend(r[0] for r in fold_results)
+            all_fold_diagnostics.extend(r[1] for r in fold_results)
+        else:
+            cv = CrossValidator(
+                n_splits=n_splits, n_repeats=n_repeats, n_outer_seeds=1, random_state=cv_seed,
+            )
+            result = cv.run(
+                model_factory=model_factory,
+                X=X_train,
+                y=y_train,
+                preprocessor_factory=preprocessor_factory,
+                n_jobs=n_jobs,
+            )
+            all_fold_metrics.extend(result.fold_metrics)
 
     # Aggregate over all outer seeds × folds (NaN-safe)
     metric_names = list(all_fold_metrics[0].keys())
@@ -422,6 +491,7 @@ def run_experiment(
 
     cv_results_out: dict = {
         "fold_metrics": all_fold_metrics,
+        "fold_diagnostics": all_fold_diagnostics if is_vqc else None,
         "mean": cv_mean,
         "std": cv_std,
         "n_params": _get_n_params(model_cfg, n_features=n_components),
