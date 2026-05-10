@@ -1,0 +1,43 @@
+# Classical baseline: parameter-matched NN for 7-feature config (C)
+# Architecture: Linear(7→2, bias) → ReLU → Linear(2→1, bias) → Sigmoid
+# Parameter count: 7×2 + 2 + 2×1 + 1 = 19 params
+#
+# Compared against:
+#   Config C (HEA 7Q L=1): 14 params → NN has +5  (36% more)
+#
+# NN is parameter-FAVOURED. Any VQC win is methodologically solid.
+# Documented in the report parameter-matching table (decision log §7).
+
+experiment:
+  name: "baseline_nn_7d"
+  description: "NN 7→2→1 (19 params, parameter-favoured vs 7-qubit Config C)"
+
+data:
+  test_size: 0.20
+  random_state: 0
+
+preprocessing:
+  n_components: 7
+  seed: 0
+
+model:
+  type: "nn"
+  params:
+    hidden_dim: 2      # 7×2 + 2×2 + 1 = 19 params
+    n_epochs: 200
+    learning_rate: 0.01
+
+evaluation:
+  n_outer_seeds: 10
+  n_splits: 5
+  n_repeats: 3
+  random_state: 0
+
+  learning_curve:
+    enabled: false
+    train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+    n_splits: 3
+    n_repeats: 1
+
+  effective_dim:
+    enabled: false

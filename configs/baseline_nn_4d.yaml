@@ -1,0 +1,46 @@
+# Classical baseline: parameter-matched NN for 4-feature configs (A, B, D)
+# Architecture: Linear(4→2, bias) → ReLU → Linear(2→1, bias) → Sigmoid
+# Parameter count: 4×2 + 2 + 2×1 + 1 = 13 params
+#
+# Compared against:
+#   Config A (HEA 4Q L=1):  8 params  → NN has +5  (62% more)
+#   Config B (IQP 4Q L=1):  8 params  → NN has +5  (62% more)
+#   Config D (SEL 4Q L=1): 12 params  → NN has +1  ( 8% more)
+#
+# NN is parameter-FAVOURED in all comparisons. Any VQC win is methodologically
+# solid: the quantum model achieved it despite having fewer parameters.
+# Documented in the report parameter-matching table (decision log §7).
+
+experiment:
+  name: "baseline_nn_4d"
+  description: "NN 4→2→1 (13 params, parameter-favoured vs 4-qubit VQC configs)"
+
+data:
+  test_size: 0.20
+  random_state: 0
+
+preprocessing:
+  n_components: 4
+  seed: 0
+
+model:
+  type: "nn"
+  params:
+    hidden_dim: 2      # 4×2 + 2×2 + 1 = 13 params
+    n_epochs: 200
+    learning_rate: 0.01
+
+evaluation:
+  n_outer_seeds: 10
+  n_splits: 5
+  n_repeats: 3
+  random_state: 0
+
+  learning_curve:
+    enabled: false
+    train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+    n_splits: 3
+    n_repeats: 1
+
+  effective_dim:
+    enabled: false
