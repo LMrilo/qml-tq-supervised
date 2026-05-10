@@ -146,21 +146,38 @@ def test_effective_dim_bounds(hea4_vqc, synthetic_data):
 
 
 def test_effective_dim_monotonic_in_n(hea4_vqc, synthetic_data):
-    """Effective dimension is monotone (decreasing) in n for a fixed Fisher spectrum.
+    """Effective dimension is monotone decreasing in n for a rank-deficient Fisher.
 
-    For a 4-qubit shallow HEA circuit (L=1), the trace-normalised Fisher
-    F̂(θ) has dominant eigenvalues > 1 — all parameters are identifiable
-    from small n.  In this regime ed DECREASES toward its asymptotic limit
-    as n (and α = n/(2π ln n)) grows.  This is the opposite of the
-    barren-plateau regime where ed increases.
+    For 4-qubit HEA L=1, the asymptotic ed ≈ 1.4 with d=8 implies an
+    effective Fisher rank of ~1.4 — the circuit's information is concentrated
+    in roughly 1–2 directions out of 8.  The remaining parameter directions
+    contribute negligible Fisher information (near-zero eigenvalues), while
+    the dominant direction(s) have eigenvalues >> 1 after trace normalization
+    (trace normalization preserves tr(F̂)=d=8 but redistributes eigenvalue
+    mass; a rank-1.4 Fisher has one large eigenvalue ≈ 8 and the rest ≈ 0).
 
-    Catching sign/log-term bugs: a formula error that flips the numerator
-    or denominator sign would produce a non-monotone or increasing sequence,
-    causing this test to fail.
+    In this rank-deficient regime, ed DECREASES from a finite-n peak toward
+    the asymptotic rank as n grows: for large α (large n), the dominant
+    eigenvalue d → 1 contribution is log(1+αd)/log(α) → 1, while the
+    near-zero eigenvalues contribute ≈ 0.  The decrease is monotone because
+    α is strictly increasing in n for n ≥ 3.
 
-    Note: F̂(θ) is nearly constant across θ for this shallow circuit
-    (confirmed by identical results for K=10, 30, 50), so the estimate
-    is essentially noise-free.
+    This is distinct from the barren-plateau regime (which concerns gradient
+    magnitudes, not Fisher rank): a circuit can have non-vanishing gradients
+    yet still have a rank-deficient Fisher if most parameter directions are
+    redundant.
+
+    Empirical finding: the 8-parameter HEA L=1 architecture has only ~1.4
+    effective parameters — flagged for the report Results section as evidence
+    of parameter redundancy that contextualises the comparison with the
+    parameter-matched classical NN baseline.
+
+    Bug-detection value: a sign/log-term formula error would flip or disrupt
+    the monotone structure, causing this test to fail.
+
+    Note: F̂(θ) is nearly constant across θ values for this circuit
+    (identical results for K=10, 30, 50 confirmed empirically), so the
+    estimate is essentially noise-free at any K.
     """
     X, _ = synthetic_data
     n_list = [100, 500, 1000, 5000, 10000]
