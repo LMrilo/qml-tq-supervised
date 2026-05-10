@@ -99,39 +99,6 @@ This means:
 
 ---
 
-## Common failure modes to avoid
-
-Based on observed mistakes, watch for these:
-
-### Do not hallucinate tool-specific strings
-Build-backend names, API endpoints, library-specific parameter names,
-config keys — these are easy to invent plausibly. When in doubt, state
-"I'm not 100% sure of the exact value, please verify" rather than
-guessing. Examples:
-- `setuptools.build_meta` is the correct setuptools backend, not
-  `setuptools.backends.legacy:build` or similar variations.
-- For tool-specific strings, prefer minimal valid configs from official
-  documentation.
-
-### Do not apply generic templates blindly
-When generating boilerplate (`.gitignore`, `pyproject.toml`, CI configs),
-do not copy a generic Python template without checking project-specific
-needs. For this project specifically:
-- `.gitignore` must NOT exclude `results/figures/` or `results/tables/`,
-  because the report references figures that must be in the repo.
-- Test outputs go in `results/`, scratch work in `results/scratch/`.
-
-### Always propose environment hygiene proactively
-Before any `pip install`, verify a project-local venv is active. If not,
-propose creating `.venv/` first. Do not install into system Python.
-
-### Verify before pinning
-When pinning dependency versions via `pip freeze`, sanity-check
-suspicious versions (e.g. PyYAML 5.4.1 in 2026 is system-leftover).
-A clean venv usually gives sane current versions.
-
----
-
 ## Working style
 
 ### Before writing code
@@ -156,6 +123,34 @@ Wait for confirmation before implementing.
 - Commit atomically with conventional commit messages
   (`feat(...)`, `test(...)`, `fix(...)`, `docs(...)`).
 - No commits with names like `final_v2_FINAL.ipynb`.
+
+### Commit attribution (Co-Authored-By policy)
+
+Use `Co-Authored-By: Claude` only when Claude meaningfully contributed
+to the design or implementation of that specific commit. **Do NOT include
+the tag by default on every commit.** Default-tagging overclaims
+contribution and distorts the git log against the candidate.
+
+**Include the tag when:**
+- Claude proposed the implementation design that was adopted (e.g. the
+  three-layer leakage protection, the type-tagged seed derivation,
+  the synthetic-extreme no-clipping test)
+- Claude wrote non-trivial code that the user reviewed and approved
+- Claude proposed a test strategy or specific test that was implemented
+
+**Omit the tag when:**
+- The user gave a detailed spec and Claude only typed it out
+- The commit is a small fix the user identified and directed
+- The commit is formatting, comments, README, or git plumbing
+- The commit modifies `report.md` or `decision_log.md` (user's voice)
+- The user wrote the code themselves with Claude only as syntax helper
+
+When in doubt, ask before committing. Default toward omission unless
+Claude's contribution is substantive.
+
+The git log will be read alongside the LLM disclosure paragraph in the
+report. The two must tell a consistent story: tags appear where Claude
+substantively contributed, are absent where the user drove the work.
 
 ---
 
@@ -262,8 +257,29 @@ rather than guessing.
 
 ## On LLM usage disclosure
 
-This file and the decision log were produced collaboratively with an LLM.
-The implementation will also use Claude Code. The final report must
-include a paragraph documenting where and how LLMs were used. Track
-significant LLM contributions during implementation so this section
-can be written accurately.
+This file and `decision_log.md` were produced collaboratively with Claude
+(web interface) acting as a sparring partner during the design phase.
+The implementation uses Claude Code with the opusplan model.
+
+The final report must include a disclosure paragraph that is **specific
+and honest**, not generic. Track during implementation:
+
+- **What Claude proposed and was adopted** — e.g. specific design patterns,
+  test strategies, error-handling choices.
+- **What the user designed independently** — e.g. metric choices, encoding
+  rationale, evaluation protocol, EDA-driven decisions.
+- **Errors the user caught and corrected.** These are concrete evidence
+  of active judgment. Running list:
+  - Hallucinated setuptools `build-backend` string (`setuptools.backends.legacy:build`)
+  - Overly broad `.gitignore` that would have excluded report figures
+  - Missing virtualenv discipline (initial install into system Python)
+  - Inconsistent seed validation between `seeding.py` and `loader.py`
+  - Lazy 4.0 tolerance fix in a float-precision test (would have masked real misconfiguration)
+
+The disclosure paragraph should describe **what** was used (Claude, Claude
+Code) and **how** it was used, as the task spec requests. Tier/subscription
+details are not explicitly requested by the spec and do not need to be
+volunteered. If asked directly in follow-up, answer truthfully.
+
+The git log (read alongside this disclosure) should tell a consistent
+story with the Co-Authored-By tags. See "Commit attribution" above.
