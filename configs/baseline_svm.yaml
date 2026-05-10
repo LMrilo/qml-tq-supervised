@@ -1,0 +1,42 @@
+# Classical baseline: RBF-SVM with nested hyperparameter tuning
+# Hyperparameter tuning (C, gamma) runs inside each CV fold via GridSearchCV
+# (StratifiedKFold cv_inner=3) — no leakage (decision log §9).
+# Preprocessing matches Config A/B/D: 4 PCA components.
+# SVM does not have a fixed "trainable parameter count" analogous to a neural
+# network; the support vector count varies with training data. Reported in the
+# report as a "strong classical baseline" rather than a parameter-matched one.
+
+experiment:
+  name: "baseline_svm"
+  description: "RBF-SVM with GridSearchCV (C ∈ 5 values, gamma ∈ 5 values, cv_inner=3)"
+
+data:
+  test_size: 0.20
+  random_state: 0
+
+preprocessing:
+  n_components: 4   # same as Config A/B/D for fair feature-space comparison
+  seed: 0
+
+model:
+  type: "svm"
+  params:
+    param_grid:
+      C: [0.01, 0.1, 1.0, 10.0, 100.0]
+      gamma: [0.001, 0.01, 0.1, 1.0, "scale"]
+    cv_inner: 3     # inner StratifiedKFold for GridSearchCV
+
+evaluation:
+  n_outer_seeds: 10
+  n_splits: 5
+  n_repeats: 3
+  random_state: 0
+
+  learning_curve:
+    enabled: false
+    train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+    n_splits: 3
+    n_repeats: 1
+
+  effective_dim:
+    enabled: false   # effective_dim not supported for SVM (no Fisher info)

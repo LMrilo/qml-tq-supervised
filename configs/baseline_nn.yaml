@@ -1,0 +1,40 @@
+# Classical baseline: parameter-matched neural network
+# Architecture: Linear(4, 1) → ReLU → Linear(1, 1) → Sigmoid
+# Trainable parameters: 4*1 + 2*1 + 1 = 7 (within ±1 of Config A's 8 params).
+# For Config D (12 params): use hidden_dim=2 → 13 params (see decision log §7).
+# For Config C (14 params): nearest match is hidden_dim=1 → 10 params (off by 4,
+#   documented in the report parameter-matching table).
+
+experiment:
+  name: "baseline_nn"
+  description: "Parameter-matched NN — 4 features, hidden_dim=1 (7 params ≈ Config A's 8)"
+
+data:
+  test_size: 0.20
+  random_state: 0
+
+preprocessing:
+  n_components: 4   # same as Config A/B/D
+  seed: 0
+
+model:
+  type: "nn"
+  params:
+    hidden_dim: 1      # n_features*h + 2h + 1 = 4 + 2 + 1 = 7 params
+    n_epochs: 200
+    learning_rate: 0.01
+
+evaluation:
+  n_outer_seeds: 10
+  n_splits: 5
+  n_repeats: 3
+  random_state: 0
+
+  learning_curve:
+    enabled: false
+    train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+    n_splits: 3
+    n_repeats: 1
+
+  effective_dim:
+    enabled: false   # effective_dim comparison for NN deferred to report discussion

@@ -1,0 +1,44 @@
+# Config A — 4 qubits, Angle encoding, HEA L=1
+# Primary reference point in the architecture study.
+# Trainable parameters: 2 × 4 × 1 = 8 (HEA) + 0 (AngleEncoding) = 8 total.
+# Comparison: baseline_nn.yaml (hidden_dim=1 → 7 params, within ±1).
+
+experiment:
+  name: "vqc_4q_angle_hea"
+  description: "Config A — 4 qubits, Angle encoding, HEA L=1 (8 params)"
+
+data:
+  test_size: 0.20
+  random_state: 0
+
+preprocessing:
+  n_components: 4   # PCA components → fed as 4 angles to the 4-qubit circuit
+  seed: 0
+
+model:
+  type: "vqc"
+  params:
+    n_qubits: 4
+    n_layers: 1
+    encoding: "angle"
+    ansatz: "hea"
+    n_epochs: 100
+    learning_rate: 0.05
+
+evaluation:
+  n_outer_seeds: 10   # 10 independent (fold-structure, model-init) seeds
+  n_splits: 5
+  n_repeats: 3        # 10 × 5 × 3 = 150 fold measurements
+  random_state: 0
+
+  learning_curve:
+    enabled: false    # set to true on the winning config
+    train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+    n_splits: 3
+    n_repeats: 1
+
+  effective_dim:
+    enabled: false    # set to true on the winning config
+    n_samples_list: [1000, 5000, 10000, 50000]
+    n_param_samples: 100
+    n_data_for_fisher: 50

@@ -1,0 +1,46 @@
+# Config D — 4 qubits, Angle encoding, SEL L=1
+# Ansatz comparison: same encoding and qubit count as Config A, different ansatz.
+# SEL uses Rot(φ,θ,ω) = Rz Ry Rz per qubit vs. HEA's Ry + Rz (same gate count,
+# different parameterisation). SEL entanglement range varies with layer index.
+# Trainable parameters: 3 × 4 × 1 = 12 (SEL) + 0 (AngleEncoding) = 12 total.
+# Nearest NN match: hidden_dim=2 → 13 params (within ±1).
+
+experiment:
+  name: "vqc_4q_angle_sel"
+  description: "Config D — 4 qubits, Angle encoding, SEL L=1 (12 params)"
+
+data:
+  test_size: 0.20
+  random_state: 0
+
+preprocessing:
+  n_components: 4
+  seed: 0
+
+model:
+  type: "vqc"
+  params:
+    n_qubits: 4
+    n_layers: 1
+    encoding: "angle"
+    ansatz: "sel"
+    n_epochs: 100
+    learning_rate: 0.05
+
+evaluation:
+  n_outer_seeds: 10
+  n_splits: 5
+  n_repeats: 3
+  random_state: 0
+
+  learning_curve:
+    enabled: false
+    train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+    n_splits: 3
+    n_repeats: 1
+
+  effective_dim:
+    enabled: false
+    n_samples_list: [1000, 5000, 10000, 50000]
+    n_param_samples: 100
+    n_data_for_fisher: 50

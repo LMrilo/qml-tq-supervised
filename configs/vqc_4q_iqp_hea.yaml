@@ -1,0 +1,46 @@
+# Config B — 4 qubits, IQP encoding, HEA L=1
+# Encoding comparison: same ansatz and qubit count as Config A, different encoding.
+# IQP adds pairwise ZZ interactions (deeper circuit) vs. Angle's single Ry rotations.
+# Trainable parameters: 8 (HEA) + 0 (IQPEncoding) = 8 total — same as Config A.
+# Decision log §6: IQP is not the primary encoding because PCA decorrelates features,
+# making ZZ interactions between features unnecessary overhead.
+
+experiment:
+  name: "vqc_4q_iqp_hea"
+  description: "Config B — 4 qubits, IQP encoding, HEA L=1 (8 params)"
+
+data:
+  test_size: 0.20
+  random_state: 0
+
+preprocessing:
+  n_components: 4
+  seed: 0
+
+model:
+  type: "vqc"
+  params:
+    n_qubits: 4
+    n_layers: 1
+    encoding: "iqp"
+    ansatz: "hea"
+    n_epochs: 100
+    learning_rate: 0.05
+
+evaluation:
+  n_outer_seeds: 10
+  n_splits: 5
+  n_repeats: 3
+  random_state: 0
+
+  learning_curve:
+    enabled: false
+    train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
+    n_splits: 3
+    n_repeats: 1
+
+  effective_dim:
+    enabled: false
+    n_samples_list: [1000, 5000, 10000, 50000]
+    n_param_samples: 100
+    n_data_for_fisher: 50
