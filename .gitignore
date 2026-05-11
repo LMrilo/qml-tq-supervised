@@ -9,6 +9,10 @@ build/
 .coverage
 htmlcov/
 results/scratch/
+results/preliminary/
+results/preliminary_v2/
+results/figures/
+results/tables/
 .idea/
 .vscode/
 .DS_Store
