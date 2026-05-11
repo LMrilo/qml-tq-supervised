@@ -1,24 +1,22 @@
 # Classical baseline: parameter-matched NN for 7-feature config (C)
-# Architecture: Linear(7→3, bias) → ReLU → Linear(3→1, bias) → Sigmoid
-# Parameter count: 7×3 + 3 + 3×1 + 1 = 28 params
+# Architecture: BatchNorm1d(7) → Linear(7→4, bias) → ReLU → Linear(4→1, bias) → Sigmoid
+# Parameter count: 2×7 + 7×4+4 + 4×1+1 = 14 + 32 + 5 = 51 params
 #
 # Compared against:
-#   Config C (HEA 7Q L=1): 14 params → NN has +14 (100% more)
+#   Config C (HEA 7Q L=1): 14 params → NN has +37 (264% more)
 #
 # NN is parameter-FAVOURED. Any VQC win is methodologically solid.
 # Documented in the report parameter-matching table (decision log §7).
 #
-# hidden_dim increased 2→3 (n_epochs 200→400) after preliminary run revealed
-# severe bimodal failure mode: 19% of folds fell below AUC 0.7, and 4 folds
-# fell below random (AUC < 0.5) with hidden_dim=2. Root cause: a 2-unit
-# bottleneck on 7 input features is highly fragile — the increased input
-# dimensionality raises the probability of a dead initialisation that Adam
-# cannot escape in 200 epochs. Wider hidden layer + more epochs eliminates
-# the failure mode while retaining the parameter-favoured framing.
+# BatchNorm1d added after preliminary run revealed severe bimodal AUC failure
+# mode: 19% of folds below 0.7, 4 folds below random (AUC < 0.5). Root cause:
+# always-non-negative MinMaxScaler[0,π] inputs drive asymmetric gradient flow
+# through ReLU. BatchNorm normalises to zero-mean, eliminating dead-unit
+# initialisations regardless of hidden_dim or n_epochs.
 
 experiment:
   name: "baseline_nn_7d"
-  description: "NN 7→3→1 (28 params, parameter-favoured vs 7-qubit Config C)"
+  description: "NN BatchNorm→7→4→1 (51 params, parameter-favoured vs 7-qubit Config C)"
 
 data:
   test_size: 0.20
@@ -31,7 +29,7 @@ preprocessing:
 model:
   type: "nn"
   params:
-    hidden_dim: 3      # 7×3 + 3 + 3×1 + 1 = 28 params
+    hidden_dim: 4      # 2×7 + 7×4+4 + 4×1+1 = 51 params (BatchNorm adds 2×n_features)
     n_epochs: 400
     learning_rate: 0.01
 

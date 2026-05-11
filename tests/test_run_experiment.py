@@ -382,7 +382,7 @@ def test_run_experiment_nn_smoke(tmp_path):
     )
     with open(out_path) as f:
         output = json.load(f)
-    # n_features=4, hidden_dim=2 → 4*2 + 2*2 + 1 = 13 params
-    assert output["cv_results"]["n_params"] == 13
+    # n_features=4, hidden_dim=2 → 2*4 + 4*2 + 2*2 + 1 = 21 params (BatchNorm adds 2*n_features)
+    assert output["cv_results"]["n_params"] == 21
     # NN has no fold_diagnostics
     assert output["cv_results"]["fold_diagnostics"] is None

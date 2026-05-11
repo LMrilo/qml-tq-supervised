@@ -1,26 +1,24 @@
 # Classical baseline: parameter-matched NN for 4-feature configs (A, B, D)
-# Architecture: Linear(4→4, bias) → ReLU → Linear(4→1, bias) → Sigmoid
-# Parameter count: 4×4 + 4 + 4×1 + 1 = 25 params
+# Architecture: BatchNorm1d(4) → Linear(4→4, bias) → ReLU → Linear(4→1, bias) → Sigmoid
+# Parameter count: 2×4 + 4×4+4 + 4×1+1 = 8 + 20 + 5 = 33 params
 #
 # Compared against:
-#   Config A (HEA 4Q L=1):  8 params  → NN has +17 (212% more)
-#   Config B (IQP 4Q L=1):  8 params  → NN has +17 (212% more)
-#   Config D (SEL 4Q L=1): 12 params  → NN has +13 (108% more)
+#   Config A (HEA 4Q L=1):  8 params  → NN has +25 (312% more)
+#   Config B (IQP 4Q L=1):  8 params  → NN has +25 (312% more)
+#   Config D (SEL 4Q L=1): 12 params  → NN has +21 (175% more)
 #
 # NN is parameter-FAVOURED in all comparisons. Any VQC win is methodologically
 # solid: the quantum model achieved it despite having fewer parameters.
 # Documented in the report parameter-matching table (decision log §7).
 #
-# hidden_dim increased 2→4 (n_epochs 200→400) after preliminary run revealed
-# bimodal failure mode: 3% of folds fell below AUC 0.7 with hidden_dim=2.
-# Root cause: a 2-unit bottleneck is fragile to random initialisation on a
-# 4-feature input — occasional dead-unit starts cause non-recovery.
-# Wider hidden layer eliminates this without changing the parameter-favoured
-# framing (NN has 2-3× the params of every VQC config it is compared against).
+# BatchNorm1d added after preliminary run revealed bimodal AUC failure mode
+# caused by always-non-negative MinMaxScaler[0,π] inputs driving asymmetric
+# gradient flow through ReLU. BatchNorm normalises inputs to zero-mean before
+# the first linear layer, eliminating unrecoverable dead-unit initialisations.
 
 experiment:
   name: "baseline_nn_4d"
-  description: "NN 4→4→1 (25 params, parameter-favoured vs 4-qubit VQC configs)"
+  description: "NN BatchNorm→4→4→1 (33 params, parameter-favoured vs 4-qubit VQC configs)"
 
 data:
   test_size: 0.20

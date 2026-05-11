@@ -9,24 +9,26 @@ from qml_classifier.utils.seeding import seed_everything
 
 
 class ClassicalNN(BaseClassifier):
-    """Feed-forward neural network: ``Linear → ReLU → Linear → Sigmoid``.
+    """Feed-forward neural network: ``BatchNorm1d → Linear → ReLU → Linear → Sigmoid``.
 
     The architecture is intentionally minimal so that ``hidden_dim`` is the
     single knob used to parameter-match against the VQC. Total parameter
-    count is ``n_features * hidden_dim + 2*hidden_dim + 1``.
+    count is ``2*n_features + n_features*hidden_dim + 2*hidden_dim + 1``.
 
-    For example, to match HEA 4-qubit L=1 (8 params): ``hidden_dim=1`` gives
-    ``4*1 + 2*1 + 1 = 7`` params (within ±1 of the VQC). ``hidden_dim=2``
-    gives 13 params. The exact match is handled by the experiment YAML
-    config; this class just exposes the knob.
+    The leading ``BatchNorm1d`` normalises the always-non-negative input
+    distribution produced by the ``MinMaxScaler[0, π]`` preprocessing step.
+    Without it, ReLU units can enter unrecoverable dead-unit states on a
+    fraction of random initialisations, producing a bimodal AUC distribution
+    across CV folds.
 
-    Training: full-batch Adam on BCE loss. ReLU + sigmoid output. The
-    parameter-matching philosophy (decision_log §7) is what the report uses
-    to argue the comparison is honest.
+    Training: full-batch Adam on BCE loss. The parameter-matching philosophy
+    (decision_log §7) is what the report uses to argue the comparison is
+    honest.
 
     State management: ``self._state_dict`` (a dict of torch tensors) is
     picklable. The torch module is rebuilt at predict time from the stored
-    state dict.
+    state dict. ``BatchNorm1d`` running statistics are included in
+    ``state_dict``, so inference always uses training-set statistics.
     """
 
     def __init__(
@@ -69,12 +71,13 @@ class ClassicalNN(BaseClassifier):
         self._state_dict: dict[str, torch.Tensor] | None = None
 
     def _build_model(self) -> torch.nn.Sequential:
-        """Construct a fresh ``Linear → ReLU → Linear → Sigmoid`` module.
+        """Construct a fresh ``BatchNorm1d → Linear → ReLU → Linear → Sigmoid`` module.
 
         Caller is responsible for seeding torch RNG before calling this if
         deterministic init is needed.
         """
         return torch.nn.Sequential(
+            torch.nn.BatchNorm1d(self.n_features),
             torch.nn.Linear(self.n_features, self.hidden_dim),
             torch.nn.ReLU(),
             torch.nn.Linear(self.hidden_dim, 1),
@@ -82,8 +85,15 @@ class ClassicalNN(BaseClassifier):
         )
 
     def n_params(self) -> int:
-        """Total trainable parameter count."""
-        return self.n_features * self.hidden_dim + 2 * self.hidden_dim + 1
+        """Total trainable parameter count.
+
+        BatchNorm1d adds 2 * n_features (γ and β scale/shift parameters).
+        """
+        return (
+            2 * self.n_features                              # BatchNorm1d γ + β
+            + self.n_features * self.hidden_dim + self.hidden_dim  # Linear 1
+            + self.hidden_dim + 1                            # Linear 2
+        )
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> "ClassicalNN":
         seed_everything(self.seed)

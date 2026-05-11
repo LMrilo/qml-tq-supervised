@@ -278,9 +278,9 @@ def test_classical_nn_validates_args(kwargs, match):
 
 
 def test_classical_nn_n_params():
-    """4*hidden + 2*hidden + 1; for hidden=2: 4*2 + 4 + 1 = 13."""
+    """2*n_features + n_features*hidden + 2*hidden + 1; for n=4, h=2: 8+8+4+1=21."""
     nn = ClassicalNN(n_features=4, hidden_dim=2)
-    assert nn.n_params() == 13
+    assert nn.n_params() == 21
 
 
 def test_classical_nn_predict_before_fit_raises():
