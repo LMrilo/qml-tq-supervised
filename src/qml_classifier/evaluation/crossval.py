@@ -156,7 +156,7 @@ class CrossValidator:
                 n_jobs=n_jobs,
                 backend="loky",
                 pre_dispatch="2*n_jobs",
-                timeout=600,
+                timeout=1800,
                 verbose=10,
             )(
                 delayed(_run_fold)(

@@ -181,7 +181,7 @@ def compute_learning_curve(
             n_jobs=n_jobs,
             backend="loky",
             pre_dispatch="2*n_jobs",
-            timeout=600,
+            timeout=1800,
             verbose=10,
         )(
             delayed(_run_size_fold)(

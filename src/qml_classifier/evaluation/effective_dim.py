@@ -230,7 +230,7 @@ def compute_effective_dimension(
             n_jobs=n_jobs,
             backend="loky",
             pre_dispatch="2*n_jobs",
-            timeout=600,
+            timeout=1800,
             verbose=10,
         )(
             delayed(_fisher_one_theta)(
