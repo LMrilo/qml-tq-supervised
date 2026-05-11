@@ -177,7 +177,13 @@ def compute_learning_curve(
                 )
                 jobs.append((fold_idx, size_idx, sub_idx, val_idx))
 
-        results_flat: list[tuple[float, float]] = Parallel(n_jobs=n_jobs)(
+        results_flat: list[tuple[float, float]] = Parallel(
+            n_jobs=n_jobs,
+            backend="loky",
+            pre_dispatch="2*n_jobs",
+            timeout=600,
+            verbose=10,
+        )(
             delayed(_run_size_fold)(
                 sub_idx, val_idx, X, y, model_factory, preprocessor_factory
             )

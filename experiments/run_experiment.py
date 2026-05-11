@@ -452,7 +452,13 @@ def run_experiment(
             _prev_omp = os.environ.get("OMP_NUM_THREADS")
             os.environ["OMP_NUM_THREADS"] = "1"
             try:
-                fold_results: list[tuple[dict, dict]] = Parallel(n_jobs=n_jobs)(
+                fold_results: list[tuple[dict, dict]] = Parallel(
+                    n_jobs=n_jobs,
+                    backend="loky",
+                    pre_dispatch="2*n_jobs",
+                    timeout=600,
+                    verbose=10,
+                )(
                     delayed(_run_fold_with_diags)(
                         train_idx, val_idx, X_train, y_train,
                         model_factory, preprocessor_factory,

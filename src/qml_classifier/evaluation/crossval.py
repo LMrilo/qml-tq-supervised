@@ -152,7 +152,13 @@ class CrossValidator:
                 for train_idx, test_idx in rskf.split(X, y):
                     folds.append((train_idx, test_idx))
 
-            fold_metrics: list[dict[str, float]] = Parallel(n_jobs=n_jobs)(
+            fold_metrics: list[dict[str, float]] = Parallel(
+                n_jobs=n_jobs,
+                backend="loky",
+                pre_dispatch="2*n_jobs",
+                timeout=600,
+                verbose=10,
+            )(
                 delayed(_run_fold)(
                     train_idx, test_idx, X, y,
                     model_factory, preprocessor_factory,

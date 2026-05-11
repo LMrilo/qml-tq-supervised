@@ -226,7 +226,13 @@ def compute_effective_dimension(
     _prev_omp = os.environ.get("OMP_NUM_THREADS")
     os.environ["OMP_NUM_THREADS"] = "1"
     try:
-        fisher_matrices: list[np.ndarray] = Parallel(n_jobs=n_jobs)(
+        fisher_matrices: list[np.ndarray] = Parallel(
+            n_jobs=n_jobs,
+            backend="loky",
+            pre_dispatch="2*n_jobs",
+            timeout=600,
+            verbose=10,
+        )(
             delayed(_fisher_one_theta)(
                 theta, param_shape, X_sub, encoding, ansatz, n_qubits
             )
