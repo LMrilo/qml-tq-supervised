@@ -1,0 +1,25 @@
+nohup: ignoring input
+=== [1/4] Config A — 4Q Angle HEA ===
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+Traceback (most recent call last):
+  File "/home/ubuntuluca/code/qml-tq-supervised/experiments/run_experiment.py", line 642, in <module>
+    main()
+  File "/home/ubuntuluca/code/qml-tq-supervised/experiments/run_experiment.py", line 633, in main
+    run_experiment(
+  File "/home/ubuntuluca/code/qml-tq-supervised/experiments/run_experiment.py", line 455, in run_experiment
+    fold_results: list[tuple[dict, dict]] = Parallel(
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 1841, in _retrieve
+    batched_results = batched_results.get_result(self.timeout)
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+multiprocessing.context.TimeoutError
+
+real	9m57.969s
+user	138m25.239s
+sys	0m46.259s

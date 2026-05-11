@@ -1,0 +1,30 @@
+nohup: ignoring input
+=====================================================================
+Architecture study launch — Mon May 11 09:55:16 CEST 2026
+Results dir: results
+=====================================================================
+
+--- [1/7] SVM baseline ---
+
+real	0m13.614s
+user	2m10.396s
+sys	0m12.815s
+
+--- [2/7] NN baseline 4d ---
+
+real	0m10.536s
+user	1m51.110s
+sys	0m10.636s
+
+--- [3/7] NN baseline 7d ---
+
+real	0m10.078s
+user	1m52.119s
+sys	0m9.309s
+
+--- [4/7] Config A — 4Q Angle HEA ---
+experiments/launch_study.sh: line 41: 14704 Killed                  ${RUNNER} --config configs/vqc_4q_angle_hea.yaml --results-dir ${RESULTS_DIR} --n-jobs 14
+
+real	185m38.759s
+user	1607m39.613s
+sys	8m35.992s
