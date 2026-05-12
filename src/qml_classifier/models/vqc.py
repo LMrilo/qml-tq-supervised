@@ -152,7 +152,7 @@ class VQC(BaseClassifier):
         def circuit(inputs, weights):
             encoding.apply(inputs, wires=range(n_qubits))
             ansatz.apply(weights, wires=range(n_qubits))
-            return qml.expval(qml.PauliZ(0))
+            return qml.expval(qml.PauliZ(n_qubits - 1))
 
         return circuit
 
