@@ -32,13 +32,13 @@ evaluation:
   random_state: 0
 
   learning_curve:
-    enabled: false    # set to true on the winning config
+    enabled: true
     train_sizes: [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
     n_splits: 3
     n_repeats: 1
 
   effective_dim:
-    enabled: false    # set to true on the winning config
+    enabled: true
     n_samples_list: [1000, 5000, 10000, 50000]
     n_param_samples: 100
     n_data_for_fisher: 50
