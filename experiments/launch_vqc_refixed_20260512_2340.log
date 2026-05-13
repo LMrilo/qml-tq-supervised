@@ -1,0 +1,194 @@
+=== [1/3] Config A — 4Q Angle HEA (FIXED) ===
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.4min remaining: 125.9min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.4min remaining: 53.4min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.4min remaining: 29.2min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.5min remaining: 17.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.5min remaining:  9.8min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.6min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 30.9min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.2min remaining: 124.9min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.4min remaining: 53.3min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.4min remaining: 29.1min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.4min remaining: 17.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.5min remaining:  9.7min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.5min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 30.8min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.2min remaining: 124.8min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.3min remaining: 53.0min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.4min remaining: 29.0min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.4min remaining: 17.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.4min remaining:  9.7min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.4min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 30.9min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.2min remaining: 124.9min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.3min remaining: 53.1min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.4min remaining: 29.1min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.4min remaining: 17.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.5min remaining:  9.7min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.5min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 30.8min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.2min remaining: 124.8min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.2min remaining: 52.9min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.3min remaining: 29.0min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.4min remaining: 17.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.5min remaining:  9.7min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.5min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 30.8min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.3min remaining: 125.3min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.4min remaining: 53.4min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.5min remaining: 29.2min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.5min remaining: 17.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.5min remaining:  9.8min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.6min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 30.9min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.3min remaining: 125.1min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.3min remaining: 53.2min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.3min remaining: 29.0min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.5min remaining: 17.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.5min remaining:  9.8min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.5min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 30.9min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.4min remaining: 125.9min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.4min remaining: 53.4min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.5min remaining: 29.2min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.5min remaining: 17.1min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.6min remaining:  9.8min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.6min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 31.0min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.4min remaining: 126.1min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.4min remaining: 53.5min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.5min remaining: 29.2min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.5min remaining: 17.1min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.5min remaining:  9.8min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.6min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 31.0min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 19.4min remaining: 126.1min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 19.5min remaining: 53.7min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 19.6min remaining: 29.3min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 19.6min remaining: 17.2min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 19.6min remaining:  9.8min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 19.7min remaining:  4.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 31.0min finished
+
+real	309m7.376s
+user	2831m4.791s
+sys	10m19.966s
+=== [2/3] Config B — 4Q IQP HEA (FIXED) ===
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 22.4min remaining: 145.8min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 22.5min remaining: 62.0min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 22.6min remaining: 33.9min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 22.6min remaining: 19.8min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 22.6min remaining: 11.3min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 22.7min remaining:  5.7min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 35.8min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 22.4min remaining: 145.7min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 22.6min remaining: 62.2min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 22.7min remaining: 34.0min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 22.7min remaining: 19.9min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 22.8min remaining: 11.4min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 22.8min remaining:  5.7min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 35.8min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 22.4min remaining: 145.5min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 22.5min remaining: 61.9min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 22.6min remaining: 33.9min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 22.6min remaining: 19.8min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 22.7min remaining: 11.4min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 22.9min remaining:  5.7min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 35.8min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 22.5min remaining: 145.9min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 22.7min remaining: 62.3min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 22.8min remaining: 34.2min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 22.8min remaining: 20.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 22.9min remaining: 11.4min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 22.9min remaining:  5.7min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 36.1min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 22.6min remaining: 147.0min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 22.7min remaining: 62.3min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 22.7min remaining: 34.1min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 22.8min remaining: 19.9min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 22.8min remaining: 11.4min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 22.9min remaining:  5.7min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 36.1min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 22.6min remaining: 146.6min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 22.8min remaining: 62.6min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 22.8min remaining: 34.2min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 22.8min remaining: 20.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 22.8min remaining: 11.4min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 22.9min remaining:  5.7min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 36.0min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 23.1min remaining: 150.1min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 23.3min remaining: 64.0min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 23.3min remaining: 35.0min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 23.4min remaining: 20.5min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 23.4min remaining: 11.7min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 23.5min remaining:  5.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 36.6min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 23.6min remaining: 153.2min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 23.7min remaining: 65.2min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 23.8min remaining: 35.7min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 23.9min remaining: 20.9min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 23.9min remaining: 12.0min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 23.9min remaining:  6.0min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 37.2min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 22.7min remaining: 147.3min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 22.8min remaining: 62.6min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 22.9min remaining: 34.3min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 22.9min remaining: 20.0min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 22.9min remaining: 11.5min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 22.9min remaining:  5.7min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 36.5min finished
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+[Parallel(n_jobs=14)]: Done   2 out of  15 | elapsed: 23.1min remaining: 150.0min
+[Parallel(n_jobs=14)]: Done   4 out of  15 | elapsed: 23.1min remaining: 63.5min
+[Parallel(n_jobs=14)]: Done   6 out of  15 | elapsed: 23.3min remaining: 35.0min
+[Parallel(n_jobs=14)]: Done   8 out of  15 | elapsed: 23.4min remaining: 20.4min
+[Parallel(n_jobs=14)]: Done  10 out of  15 | elapsed: 23.4min remaining: 11.7min
+[Parallel(n_jobs=14)]: Done  12 out of  15 | elapsed: 23.4min remaining:  5.9min
+[Parallel(n_jobs=14)]: Done  15 out of  15 | elapsed: 36.8min finished
+
+real	362m36.541s
+user	3341m17.689s
+sys	10m59.411s
+=== [3/3] Config C — 7Q Angle HEA (FIXED) ===
+[Parallel(n_jobs=14)]: Using backend LokyBackend with 14 concurrent workers.
+Traceback (most recent call last):
+  File "/home/ubuntuluca/code/qml-tq-supervised/experiments/run_experiment.py", line 642, in <module>
+    main()
+  File "/home/ubuntuluca/code/qml-tq-supervised/experiments/run_experiment.py", line 633, in main
+    run_experiment(
+  File "/home/ubuntuluca/code/qml-tq-supervised/experiments/run_experiment.py", line 455, in run_experiment
+    fold_results: list[tuple[dict, dict]] = Parallel(
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 1841, in _retrieve
+    batched_results = batched_results.get_result(self.timeout)
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+  File "/home/ubuntuluca/code/qml-tq-supervised/.venv/lib/python3.10/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+multiprocessing.context.TimeoutError
+
+real	30m3.029s
+user	419m22.984s
+sys	0m52.911s
