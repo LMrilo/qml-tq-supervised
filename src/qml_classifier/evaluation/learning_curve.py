@@ -61,7 +61,7 @@ def _subsample_indices(
     seed: int,
 ) -> np.ndarray:
     """Return a stratified random subsample of ``train_idx`` of size ``n_sub``."""
-    if n_sub >= len(train_idx):
+    if n_sub >= len(train_idx) - 1:
         return train_idx
     sss = StratifiedShuffleSplit(n_splits=1, train_size=n_sub, random_state=seed)
     within, _ = next(sss.split(np.arange(len(train_idx)), y_train))

@@ -9,6 +9,7 @@ from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
 from qml_classifier.evaluation.learning_curve import (
     LearningCurveResults,
+    _subsample_indices,
     compute_learning_curve,
 )
 from qml_classifier.models.base import BaseClassifier
@@ -252,3 +253,42 @@ def test_learning_curve_val_set_fixed_within_fold(synthetic_data):
                     f"— val_idx is not fixed across training sizes."
                 ),
             )
+
+
+# ---------------------------------------------------------------------------
+# _subsample_indices edge cases
+# ---------------------------------------------------------------------------
+
+
+def test_subsample_full_size_returns_all_indices():
+    """n_sub == len(train_idx) → return all indices unchanged."""
+    rng = np.random.default_rng(0)
+    idx = np.arange(50)
+    y = np.array([0] * 25 + [1] * 25)
+    result = _subsample_indices(idx, y, n_sub=50, seed=0)
+    np.testing.assert_array_equal(result, idx)
+
+
+def test_subsample_one_short_returns_all_indices():
+    """n_sub == len(train_idx) - 1 → return all indices (StratifiedShuffleSplit
+    can't stratify test_size=1 across 2 classes, so we short-circuit)."""
+    idx = np.arange(50)
+    y = np.array([0] * 25 + [1] * 25)
+    result = _subsample_indices(idx, y, n_sub=49, seed=0)
+    np.testing.assert_array_equal(result, idx)
+
+
+def test_subsample_train_size_1_0_does_not_crash(synthetic_data):
+    """compute_learning_curve with train_sizes=[1.0] must not raise."""
+    X, y = synthetic_data
+    compute_learning_curve(
+        model_factory=_MockClassifier,
+        X=X,
+        y=y,
+        preprocessor_factory=_std_preprocessor_factory,
+        train_sizes=[1.0],
+        n_splits=2,
+        n_repeats=1,
+        random_state=0,
+        n_jobs=1,
+    )
