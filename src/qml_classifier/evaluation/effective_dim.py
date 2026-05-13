@@ -66,6 +66,11 @@ def _fisher_one_theta(
         F_ij(θ, x) = sum_k  (1 / p_k)  *  (∂p_k/∂θ_i)  *  (∂p_k/∂θ_j)
         F(θ) = E_x[F(θ, x)]  ≈  mean over X_subset
 
+    Measurement is on wire ``n_qubits - 1`` (the terminal target of HEA's
+    forward CNOT chain), consistent with ``VQC._make_qnode``. Measuring
+    wire 0 would make the Fisher matrix invariant to all qubits except 0
+    (Z_0 commutes through every CNOT where qubit 0 is the control).
+
     The Bernoulli constraint ∂p_0/∂θ_i + ∂p_1/∂θ_i = 0 is verified
     diagnostically per data point (should hold to machine precision for
     exact parameter-shift on Pauli-generator gates).
@@ -89,7 +94,7 @@ def _fisher_one_theta(
     def probs_qnode(weights, inputs):
         encoding.apply(inputs, wires=range(n_qubits))
         ansatz.apply(weights, wires=range(n_qubits))
-        return qml.probs(wires=[0])
+        return qml.probs(wires=[n_qubits - 1])
 
     F = np.zeros((n_params, n_params))
 
