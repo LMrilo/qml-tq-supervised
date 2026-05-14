@@ -1,0 +1,10 @@
+vqc,baseline,statistic,p_value
+vqc_4q_angle_hea,baseline_nn_4d,0.0,2.2961518928384627e-26
+vqc_4q_angle_hea,baseline_nn_7d,2.0,2.3888621228122025e-26
+vqc_4q_angle_hea,baseline_svm,0.0,2.2955767358776604e-26
+vqc_4q_angle_sel,baseline_nn_4d,0.0,2.2990297642403346e-26
+vqc_4q_angle_sel,baseline_nn_7d,0.0,2.2990297642403346e-26
+vqc_4q_angle_sel,baseline_svm,0.0,2.2992601442621799e-26
+vqc_4q_iqp_hea,baseline_nn_4d,0.0,2.298396334034966e-26
+vqc_4q_iqp_hea,baseline_nn_7d,0.0,2.2986842359745088e-26
+vqc_4q_iqp_hea,baseline_svm,0.0,2.2985690710227698e-26

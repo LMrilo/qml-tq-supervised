@@ -1,0 +1,88 @@
+{
+  "circuit": {
+    "config": "vqc_4q_angle_hea (Config A)",
+    "n_qubits": 4,
+    "n_layers": 1,
+    "n_encoding_rotations": 4,
+    "n_ansatz_rotations": 8,
+    "n_total_rotations": 12,
+    "n_cnots": 3,
+    "rotations_per_qubit_critical_path": 3
+  },
+  "formula": "T_count(\u03b5) \u2248 3\u00b7log\u2082(1/\u03b5)  [KMM13 / RS16]",
+  "per_epsilon": [
+    {
+      "epsilon": 0.01,
+      "epsilon_label": "1e-2",
+      "t_per_rotation": 20,
+      "t_encoding": 80,
+      "t_ansatz": 160,
+      "t_total_inference": 240,
+      "t_depth": 60
+    },
+    {
+      "epsilon": 0.001,
+      "epsilon_label": "1e-3",
+      "t_per_rotation": 30,
+      "t_encoding": 120,
+      "t_ansatz": 240,
+      "t_total_inference": 360,
+      "t_depth": 90
+    },
+    {
+      "epsilon": 0.0001,
+      "epsilon_label": "1e-4",
+      "t_per_rotation": 40,
+      "t_encoding": 160,
+      "t_ansatz": 320,
+      "t_total_inference": 480,
+      "t_depth": 120
+    },
+    {
+      "epsilon": 1e-06,
+      "epsilon_label": "1e-6",
+      "t_per_rotation": 60,
+      "t_encoding": 240,
+      "t_ansatz": 480,
+      "t_total_inference": 720,
+      "t_depth": 180
+    }
+  ],
+  "amortization_at_eps_1e3": {
+    "description": "Batch inference cost: ansatz rotations synthesized once (fixed weights), encoding re-synthesized per sample.",
+    "t_per_rotation_at_eps_1e3": 30,
+    "batch_sizes": [
+      {
+        "batch_size_M": 1,
+        "t_total_batch": 360,
+        "t_per_sample_amortized": 360.0
+      },
+      {
+        "batch_size_M": 10,
+        "t_total_batch": 1440,
+        "t_per_sample_amortized": 144.0
+      },
+      {
+        "batch_size_M": 100,
+        "t_total_batch": 12240,
+        "t_per_sample_amortized": 122.4
+      },
+      {
+        "batch_size_M": 1000,
+        "t_total_batch": 120240,
+        "t_per_sample_amortized": 120.24
+      },
+      {
+        "batch_size_M": 10000,
+        "t_total_batch": 1200240,
+        "t_per_sample_amortized": 120.02
+      }
+    ]
+  },
+  "limitations": [
+    "Formula gives asymptotic lower bound; exact T-count per angle requires a Solovay-Kitaev synthesizer (e.g. gridsynth, pyzx-tcount).",
+    "O(log log(1/\u03b5)) correction omitted; < 2 T-gates at all reported \u03b5.",
+    "Ry and Rz treated symmetrically; the additional H conjugation for Ry is Clifford-free (0 T-gates).",
+    "T-depth assumes no T-gate parallelism within a single-qubit rotation sequence (standard decomposition)."
+  ]
+}

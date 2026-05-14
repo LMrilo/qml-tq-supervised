@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "timestamp": "2026-05-14T17:07:08.541648+00:00",
+    "git_sha": "b8988fa",
+    "git_dirty": true,
+    "config": "configs/vqc_4q_angle_hea.yaml",
+    "note": "Hold-out test set evaluated ONCE. Do not re-run."
+  },
+  "split": {
+    "test_size": 0.2,
+    "seed": 0,
+    "n_train": 455,
+    "n_test": 114,
+    "n_malignant_test": 42
+  },
+  "vqc": {
+    "config": "vqc_4q_angle_hea (Config A)",
+    "n_params": 8,
+    "n_epochs": 300,
+    "lr": 0.01,
+    "seed": 0,
+    "metrics": {
+      "auc_roc": 0.953042328042328,
+      "recall": 0.7142857142857143,
+      "mcc": 0.7593030934960329,
+      "accuracy": 0.8859649122807017,
+      "precision": 0.967741935483871,
+      "f1": 0.821917808219178
+    }
+  },
+  "svm": {
+    "kernel": "rbf",
+    "param_grid": {
+      "C": [
+        "0.01",
+        "0.1",
+        "1.0",
+        "10.0",
+        "100.0"
+      ],
+      "gamma": [
+        "0.001",
+        "0.01",
+        "0.1",
+        "1.0",
+        "scale"
+      ]
+    },
+    "cv_inner": 3,
+    "best_params": {
+      "C": "100.0",
+      "gamma": "0.1"
+    },
+    "metrics": {
+      "auc_roc": 0.9930555555555556,
+      "recall": 0.9523809523809523,
+      "mcc": 0.9063785942932301,
+      "accuracy": 0.956140350877193,
+      "precision": 0.9302325581395349,
+      "f1": 0.9411764705882353
+    }
+  }
+}

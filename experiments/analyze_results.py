@@ -89,6 +89,8 @@ def load_results(input_dir: Path) -> list[dict[str, Any]]:
         # root level, but guard anyway).
         if any(part in skip for part in p.parts):
             continue
+        if p.name == "final_test_holdout.json":
+            continue
         try:
             with p.open() as f:
                 records.append(json.load(f))

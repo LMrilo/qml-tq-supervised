@@ -39,6 +39,28 @@ Results are written to `results/<experiment_name>.json`.
 
 ---
 
+## Post-CV metrics and final test
+
+After the CV winner is identified, run the Level-2 metrics (learning curve +
+effective dimension) for Config A:
+
+```bash
+python experiments/run_post_cv_only.py \
+    --config configs/vqc_4q_angle_hea.yaml \
+    --results-file results/vqc_4q_angle_hea.json \
+    --n-jobs 14
+```
+
+One-time hold-out test evaluation (Config A VQC + RBF-SVM baseline):
+
+```bash
+python experiments/run_final_test.py --n-jobs 14
+```
+
+Saves to `results/final_test_holdout.json`. Aborts if that file already exists.
+
+---
+
 ## Reproducing figures and tables
 
 After all experiment JSONs are present in `results/`, run:
@@ -67,6 +89,14 @@ To use a different results directory:
 python experiments/analyze_results.py --input-dir path/to/results --output-dir path/to/output
 ```
 
+Post-CV figures (learning curve + effective dimension for Config A):
+
+```bash
+python experiments/plot_post_cv.py
+```
+
+Writes `results/figures/fig_learning_curve.{pdf,png}` and `results/figures/fig_effective_dim.{pdf,png}`.
+
 ---
 
 ## Tests
@@ -78,6 +108,8 @@ python3 -m pytest tests/ -q
 ---
 
 ## Development workflow
+
+The full write-up is in **`report.md`** in the repo root.
 
 This project was implemented with Claude Code (Anthropic) acting as a coding
 assistant, working from a pre-authored `decision_log.md` that captures all

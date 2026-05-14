@@ -11,8 +11,7 @@ htmlcov/
 results/scratch/
 results/preliminary/
 results/preliminary_v2/
-results/figures/
-results/tables/
+results/vqc_4q_angle_hea.json.cv_only_backup
 .idea/
 .vscode/
 .DS_Store
